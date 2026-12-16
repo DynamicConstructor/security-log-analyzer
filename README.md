@@ -1,5 +1,16 @@
 # Security Log Analyzer
 
+## Interactive technical simulation — start here
+
+**[Download/open the browser simulation source](docs/simulation.html)** · [Unified five-mission workbench](https://github.com/DynamicConstructor/DynamicConstructor/blob/main/docs/index.html)
+
+For a no-install local demo, download the HTML file (use GitHub's download/raw-file control), then open the saved file in a modern browser. Alternatively, clone this repository and open `docs/simulation.html`. GitHub's source viewer does not execute the HTML. No server, external packages, or paid CI is needed.
+
+Select a mission, fixture tier and mode, then start. Inspect fictional evidence, answer three technical objectives, submit for automatic scoring and export a JSON report. Training/demo mode includes explanations; assessment mode withholds them until submission. Each mission also links to a separate real coding extension in its source repository. Higher tiers vary evidence parameters in this initial release; original advanced coding scenarios are still to be added.
+
+The simulation is safe for static hosting: no real targets, live SQL execution, untrusted HTML rendering or external network requests. Intentionally vulnerable original exercises remain local-only. Browser scores are self-reported, not identity-verified or evidence of independent authorship. No personal completion is claimed.
+
+
 ### Employer-review enhancement: alert triage queue
 
 `triage_prioritizer.py` groups and prioritizes already-detected events. It now ignores replayed finding IDs when calculating scores and rejects conflicting reuse of an ID. It reports *heuristic review order*, not proven compromise.
