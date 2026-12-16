@@ -16,12 +16,26 @@ def prioritize(report):
         entity, severity = finding.get("entity"), finding.get("severity")
         if not isinstance(entity, str) or not entity.strip() or severity not in SEVERITY_POINTS:
             raise ValueError("Finding needs a nonempty entity and recognized severity")
-        item = grouped.setdefault(entity, {"entity": entity, "finding_ids": [], "categories": [], "score": 0})
-        item["finding_ids"].append(str(finding.get("id", "unassigned")))
-        item["categories"].append(str(finding.get("category", "unclassified")))
+        finding_id = finding.get("id")
+        category = finding.get("category")
+        if not isinstance(finding_id, str) or not finding_id.strip():
+            raise ValueError("Finding needs a nonempty ID")
+        if not isinstance(category, str) or not category.strip():
+            raise ValueError("Finding needs a nonempty category")
+        item = grouped.setdefault(entity, {"entity": entity, "finding_ids": [], "categories": [],
+                                           "score": 0, "_seen": {}})
+        signature = (severity, category)
+        if finding_id in item["_seen"]:
+            if item["_seen"][finding_id] != signature:
+                raise ValueError(f"Conflicting details for finding ID: {finding_id}")
+            continue  # Replayed findings must not inflate the analyst review score.
+        item["_seen"][finding_id] = signature
+        item["finding_ids"].append(finding_id)
+        item["categories"].append(category)
         item["score"] += SEVERITY_POINTS[severity]
     queue = []
     for item in grouped.values():
+        item.pop("_seen")
         categories = sorted(set(item.pop("categories")))
         item["finding_ids"] = sorted(set(item["finding_ids"]))
         item["score"] += max(0, len(categories) - 1)
