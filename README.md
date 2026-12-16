@@ -1,5 +1,17 @@
 # Security Log Analyzer
 
+### Employer-review enhancement: alert triage queue
+
+`triage_prioritizer.py` groups and prioritizes already-detected events. It now ignores replayed finding IDs when calculating scores and rejects conflicting reuse of an ID. It reports *heuristic review order*, not proven compromise.
+
+```bash
+python workbench.py sample_auth.csv --format json --output findings.json
+python triage_prioritizer.py findings.json --output review-queue.json
+python -m unittest discover -s tests -v
+```
+
+**Walkthrough and evidence checklist:** [Employer demonstration](docs/EMPLOYER-DEMO.md). This is an educational demonstration, not a production deployment; manually reproduce the outcomes before claiming independent implementation.
+
 **Start here:** [Technical case study](docs/CASE-STUDY.md) · [Cloud verification](docs/VALIDATION.md) · [Reproducible demonstration](docs/DEMO-EVIDENCE.md) · [Personal ownership checklist](docs/ALEX-OWNERSHIP.md)
 
 > **Flagship expansion:** Offline authentication triage with CSV/JSONL ingestion, configurable rules, structured findings, and shareable reports. AI-assisted starter/expansion; Alex's independent contributions must be recorded separately.

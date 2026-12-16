@@ -1,5 +1,9 @@
 name: Python tests
-on: [push, pull_request]
+# Automatic GitHub Actions disabled to avoid runner/billing requirements.
+# Test locally: python -m unittest discover -s tests -v
+# XSS also: node --test tests/test_logic.mjs tests/test_link_hardening.mjs
+on:
+  workflow_dispatch:
 jobs:
   test:
     runs-on: ubuntu-latest
